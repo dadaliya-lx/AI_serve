@@ -1,0 +1,20 @@
+{
+  "name": "city-public-service-platfom",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker backend for city service platform",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 execute city-service-db --file=./schema.sql",
+    "db:create": "wrangler d1 create city-service-db"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "sqlite3": "^5.0.0",
+    "bcrypt": "^5.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

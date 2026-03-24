@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI智能报修 - 城市公共设施服务平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- 头部 -->
+  <header>
+    <div class="container header-content">
+      <div class="logo"><i class="fas fa-city"></i> 城市公共设施服务平台</div>
+      <div class="header-right">
+        <div class="contact-info">
+          <span><i class="fas fa-phone"></i> 服务热线: 12319</span>
+        </div>
+        <div id="userArea"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 导航栏 -->
+  <nav>
+    <div class="container nav-container">
+      <button class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links">
+        <li>
+          <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li>
+          <a href="ai-upload.html"><i class="fas fa-robot"></i> AI智能报修</a>
+        </li>
+        <li>
+          <a href="repair.html"><i class="fas fa-tools"></i> 我要报修</a>
+        </li>
+        <li>
+          <a href="query.html"><i class="fas fa-search"></i> 进度查询</a>
+        </li>
+        <li>
+          <a href="news.html"><i class="fas fa-bullhorn"></i> 公告通知</a>
+        </li>
+        <li>
+          <a href="admin.html"><i class="fas fa-user-shield"></i> 管理员后台</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main>
+    <div class="container">
+      <h1 style="
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+          ">
+        <i class="fas fa-robot"></i> AI智能报修
+      </h1>
+
+      <div class="card fade-in">
+        <h2><i class="fas fa-camera"></i> 上传图片</h2>
+        <p style="margin-bottom: 20px">
+          请上传公共设施损坏的照片，并描述设施情况，系统将结合图片和描述进行智能识别。
+        </p>
+
+        <!-- 设施描述输入框 -->
+        <div class="form-group" style="margin-bottom: 20px">
+          <label for="facilityDescription">设施描述</label>
+          <textarea id="facilityDescription" name="facilityDescription" rows="3"
+            placeholder="请简要描述设施类型、位置和损坏情况（例如：小区门口的路灯，灯罩破碎）"></textarea>
+        </div>
+
+        <!-- 图片上传区域 -->
+        <div class="upload-area" id="uploadArea">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>点击或拖拽图片到此处上传</p>
+          <input type="file" id="imageInput" accept="image/*" />
+          <label for="imageInput">选择图片</label>
+        </div>
+
+        <!-- 图片预览 -->
+        <div id="imagePreview" style="display: none; margin-top: 20px; text-align: center">
+          <img id="previewImg" style="
+                max-width: 100%;
+                max-height: 400px;
+                border-radius: 8px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+              " />
+          <button id="removeImage" class="btn btn-secondary" style="margin-top: 10px">
+            <i class="fas fa-trash"></i> 移除图片
+          </button>
+        </div>
+
+        <!-- AI识别按钮 -->
+        <div style="margin-top: 30px; text-align: center">
+          <button id="recognizeBtn" class="btn btn-primary" disabled>
+            <i class="fas fa-robot"></i> 开始AI识别
+          </button>
+        </div>
+      </div>
+
+      <!-- AI识别结果 -->
+      <div id="aiResult" class="card fade-in" style="margin-top: 30px; display: none">
+        <h2><i class="fas fa-lightbulb"></i> 识别结果</h2>
+        <div id="resultContent" class="ai-result">
+          <!-- 识别结果将在这里显示 -->
+        </div>
+      </div>
+
+      <!-- 报修表单 -->
+      <div id="repairForm" class="card fade-in" style="margin-top: 30px; display: none">
+        <h2><i class="fas fa-tools"></i> 报修信息</h2>
+        <p style="
+              color: var(--light-text);
+              margin-bottom: 20px;
+              font-size: 14px;
+            ">
+          <i class="fas fa-info-circle"></i>
+          AI识别结果仅供参考，您可以根据实际情况修改以下信息
+        </p>
+        <form id="submitForm">
+          <div class="form-group">
+            <label for="facilityType">设施类型
+              <span style="color: var(--error-color)">*</span></label>
+            <select id="facilityType" name="facilityType">
+              <option value="">请选择设施类型</option>
+              <option value="路灯">路灯</option>
+              <option value="垃圾桶">垃圾桶</option>
+              <option value="公交站亭">公交站亭</option>
+              <option value="人行道">人行道</option>
+              <option value="消防栓">消防栓</option>
+              <option value="井盖">井盖</option>
+              <option value="健身设施">健身设施</option>
+              <option value="交通信号灯">交通信号灯</option>
+              <option value="护栏">护栏</option>
+              <option value="座椅">座椅</option>
+              <option value="指示牌">指示牌</option>
+              <option value="道路">道路</option>
+              <option value="桥梁">桥梁</option>
+              <option value="地下通道">地下通道</option>
+              <option value="公共厕所">公共厕所</option>
+              <option value="垃圾站">垃圾站</option>
+              <option value="公共电话亭">公共电话亭</option>
+              <option value="邮筒">邮筒</option>
+              <option value="广告牌">广告牌</option>
+              <option value="电子显示屏">电子显示屏</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="damageType">损坏类型
+              <span style="color: var(--error-color)">*</span></label>
+            <select id="damageType" name="damageType">
+              <option value="">请选择损坏类型</option>
+              <option value="损坏">损坏</option>
+              <option value="缺失">缺失</option>
+              <option value="故障">故障</option>
+              <option value="老化">老化</option>
+              <option value="污渍">污渍</option>
+              <option value="变形">变形</option>
+              <option value="堵塞">堵塞</option>
+              <option value="漏水">漏水</option>
+              <option value="噪音">噪音</option>
+              <option value="松动">松动</option>
+              <option value="倾斜">倾斜</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location">位置信息
+              <span style="color: var(--error-color)">*</span></label>
+            <input type="text" id="location" name="location" placeholder="请输入详细位置（例如：XX小区XX号楼附近）" />
+          </div>
+
+          <div class="form-group">
+            <label for="description">问题描述
+              <span style="color: var(--error-color)">*</span></label>
+            <textarea id="description" name="description" rows="4" placeholder="请详细描述问题（至少10个字符）"></textarea>
+          </div>
+
+          <div style="text-align: center; margin-top: 20px">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i> 提交报修
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/ai-api-enhanced.js"></script>
+  <script src="js/ai-upload-handler.js"></script>
+</body>
+
+</html>

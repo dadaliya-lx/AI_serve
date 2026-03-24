@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>进度查询 - 城市公共设施服务平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- 头部 -->
+  <header>
+    <div class="container header-content">
+      <div class="logo"><i class="fas fa-city"></i> 城市公共设施服务平台</div>
+      <div class="header-right">
+        <div class="contact-info">
+          <span><i class="fas fa-phone"></i> 服务热线: 12319</span>
+        </div>
+        <!-- 用户区域 -->
+        <div id="userArea" class="user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 导航栏 -->
+  <nav>
+    <div class="container nav-container">
+      <button class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links">
+        <li>
+          <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li>
+          <a href="ai-upload.html"><i class="fas fa-robot"></i> AI智能报修</a>
+        </li>
+        <li>
+          <a href="repair.html"><i class="fas fa-tools"></i> 我要报修</a>
+        </li>
+        <li>
+          <a href="query.html"><i class="fas fa-search"></i> 进度查询</a>
+        </li>
+        <li>
+          <a href="news.html"><i class="fas fa-bullhorn"></i> 公告通知</a>
+        </li>
+        <li>
+          <a href="admin.html"><i class="fas fa-user-shield"></i> 管理员后台</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main style="
+        background: url(&quot;images/backgrounds/building-bg.jpg&quot;)
+          center/cover fixed no-repeat;
+        position: relative;
+        min-height: calc(100vh - 120px);
+      ">
+    <div style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(255, 255, 255, 0.75);
+        "></div>
+    <div class="container" style="position: relative; z-index: 1; padding: 20px 0">
+      <h1 style="
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+          ">
+        <i class="fas fa-search" style="
+              background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            "></i>
+        进度查询
+      </h1>
+
+      <div class="card fade-in">
+        <h2><i class="fas fa-clipboard-search"></i> 查询报修进度</h2>
+        <form id="queryForm">
+          <div class="form-group">
+            <label for="repairId">报修编号
+              <span style="color: var(--error-color)">*</span></label>
+            <input type="text" id="repairId" name="repairId" placeholder="请输入报修编号" required />
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">联系电话
+              <span style="color: var(--error-color)">*</span></label>
+            <input type="tel" id="contactPhone" name="contactPhone" placeholder="请输入联系电话" required />
+          </div>
+          <div style="text-align: center; margin-top: 30px">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-search"></i> 查询
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 查询结果 -->
+      <div id="queryResult" class="card fade-in" style="margin-top: 30px; display: none">
+        <h2><i class="fas fa-tracking"></i> 报修进度详情</h2>
+        <div id="resultContent">
+          <!-- 查询结果将在这里显示 -->
+        </div>
+      </div>
+
+      <!-- 查询失败提示 -->
+      <div id="queryError" class="card fade-in" style="
+            margin-top: 30px;
+            display: none;
+            background-color: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid var(--error-color);
+          ">
+        <h2 style="color: var(--error-color)">
+          <i class="fas fa-exclamation-circle"></i> 查询失败
+        </h2>
+        <p id="errorMessage">
+          未找到相关报修信息，请检查报修编号和联系电话是否正确。
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>
+          基于AI视觉识别的城市公共设施报修与治理服务平台，致力于提高城市公共设施的管理效率和服务质量，为市民创造更美好的生活环境。
+        </p>
+      </div>
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="ai-upload.html">AI智能报修</a></li>
+          <li><a href="repair.html">我要报修</a></li>
+          <li><a href="query.html">进度查询</a></li>
+          <li><a href="news.html">公告通知</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>联系方式</h3>
+        <ul>
+          <li><i class="fas fa-phone"></i> 服务热线: 12319</li>
+          <li><i class="fas fa-envelope"></i> 邮箱: service@example.com</li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i> 地址:
+            北京市朝阳区政务服务中心
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 城市公共设施服务平台 版权所有</p>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/api-client.js"></script>
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener("DOMContentLoaded", function () {
+      renderUserArea();
+      setupDropdownToggle();
+      setupOutsideClick();
+
+      const queryForm = document.getElementById("queryForm");
+      const queryResult = document.getElementById("queryResult");
+      const resultContent = document.getElementById("resultContent");
+      const queryError = document.getElementById("queryError");
+      const errorMessage = document.getElementById("errorMessage");
+
+      // 提交查询表单
+      queryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // 获取表单数据
+        const formData = new FormData(this);
+        const data = {};
+        for (let [key, value] of formData.entries()) {
+          data[key] = value;
+        }
+
+        // 显示加载动画
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<div class="loading"></div>';
+        submitBtn.disabled = true;
+
+        try {
+          // 从localStorage获取报修数据
+          const repairs = JSON.parse(localStorage.getItem("repairs")) || [];
+
+          // 查找匹配的报修记录
+          const foundRepair = repairs.find(
+            (repair) =>
+              repair.repairId === data.repairId &&
+              repair.contactPhone === data.contactPhone,
+          );
+
+          if (foundRepair) {
+            // 显示查询结果
+            displayResult(foundRepair);
+            queryResult.style.display = "block";
+            queryError.style.display = "none";
+          } else {
+            // 显示查询失败
+            errorMessage.textContent =
+              "未找到相关报修信息，请检查报修编号和联系电话是否正确。";
+            queryError.style.display = "block";
+            queryResult.style.display = "none";
+          }
+        } catch (error) {
+          // 显示查询失败
+          errorMessage.textContent = "查询过程中出现错误，请稍后重试。";
+          queryError.style.display = "block";
+          queryResult.style.display = "none";
+          console.error(error);
+        } finally {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
+      });
+
+      // 显示查询结果
+      function displayResult(data) {
+        // 根据状态获取状态文本和颜色
+        const getStatusInfo = function (status) {
+          switch (status) {
+            case "pending":
+              return { text: "待受理", color: "#ffc107" };
+            case "accepted":
+              return { text: "已受理", color: "#17a2b8" };
+            case "processing":
+              return { text: "处理中", color: "#1a56db" };
+            case "completed":
+              return { text: "已完成", color: "#28a745" };
+            case "rejected":
+              return { text: "已驳回", color: "#dc3545" };
+            default:
+              return { text: "未知", color: "#6c757d" };
+          }
+        };
+
+        const statusInfo = getStatusInfo(data.status);
+
+        // 生成HTML
+        resultContent.innerHTML = `
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px;">基本信息</h3>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">报修编号:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.repairId}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">设施类型:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.facilityType || "路灯"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">损坏类型:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.damageType || "灯泡损坏"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">位置信息:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.location || "中心广场"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">详细描述:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.description || "需要更换灯泡"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">联系人:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.contactName || "张三"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">联系电话:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.contactPhone || "138****1234"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">提交时间:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.submitTime || "2026-03-01 10:30"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color); font-weight: 500;">更新时间:</td>
+                                    <td style="padding: 10px; border-bottom: 1px solid var(--border-color);">${data.updateTime || "2026-03-02 14:20"}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 500;">当前状态:</td>
+                                    <td style="padding: 10px;">
+                                        <span style="padding: 5px 10px; border-radius: 15px; background-color: ${statusInfo.color}; color: white; font-size: 14px;">
+                                            ${statusInfo.text}
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px;">处理进度</h3>
+                            <div style="margin-bottom: 30px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>处理进度</span>
+                                    <span>${data.progress || 60}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${data.progress || 60}%;"></div>
+                                </div>
+                            </div>
+                            
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px;">处理流程</h3>
+                            <div style="position: relative; padding-left: 30px;">
+                                <!-- 流程节点 -->
+                                <div style="position: relative; margin-bottom: 20px;">
+                                    <div style="position: absolute; left: -30px; width: 20px; height: 20px; border-radius: 50%; background-color: #28a745; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-check" style="color: white; font-size: 12px;"></i>
+                                    </div>
+                                    <h4 style="color: #28a745;">提交报修</h4>
+                                    <p style="color: var(--light-text);">${new Date(data.submitTime).toLocaleString()}</p>
+                                </div>
+                                
+                                <div style="position: relative; margin-bottom: 20px;">
+                                    <div style="position: absolute; left: -30px; width: 20px; height: 20px; border-radius: 50%; background-color: ${data.status === "pending" ? "#6c757d" : "#17a2b8"}; display: flex; align-items: center; justify-content: center;">
+                                        ${data.status === "pending" ? '<i class="fas fa-hourglass-half" style="color: white; font-size: 12px;"></i>' : '<i class="fas fa-check" style="color: white; font-size: 12px;"></i>'}
+                                    </div>
+                                    <h4 style="color: ${data.status === "pending" ? "#6c757d" : "#17a2b8"};">受理申请</h4>
+                                    <p style="color: var(--light-text);">${data.status === "pending" ? "待处理" : new Date(data.updateTime).toLocaleString()}</p>
+                                </div>
+                                
+                                <div style="position: relative; margin-bottom: 20px;">
+                                    <div style="position: absolute; left: -30px; width: 20px; height: 20px; border-radius: 50%; background-color: ${data.status === "pending" || data.status === "accepted" ? "#6c757d" : "#1a56db"}; display: flex; align-items: center; justify-content: center;">
+                                        ${data.status === "pending" || data.status === "accepted" ? '<i class="fas fa-hourglass-half" style="color: white; font-size: 12px;"></i>' : '<i class="fas fa-check" style="color: white; font-size: 12px;"></i>'}
+                                    </div>
+                                    <h4 style="color: ${data.status === "pending" || data.status === "accepted" ? "#6c757d" : "#1a56db"};">派单处理</h4>
+                                    <p style="color: var(--light-text);">${data.status === "pending" || data.status === "accepted" ? "待处理" : new Date(data.updateTime).toLocaleString()}</p>
+                                </div>
+                                
+                                <div style="position: relative; margin-bottom: 20px;">
+                                    <div style="position: absolute; left: -30px; width: 20px; height: 20px; border-radius: 50%; background-color: ${data.status === "completed" ? "#28a745" : data.status === "processing" ? "#1a56db" : "#6c757d"}; display: flex; align-items: center; justify-content: center;">
+                                        ${data.status === "completed" ? '<i class="fas fa-check" style="color: white; font-size: 12px;"></i>' : data.status === "processing" ? '<i class="fas fa-spinner fa-spin" style="color: white; font-size: 12px;"></i>' : '<i class="fas fa-hourglass-half" style="color: white; font-size: 12px;"></i>'}
+                                    </div>
+                                    <h4 style="color: ${data.status === "completed" ? "#28a745" : data.status === "processing" ? "#1a56db" : "#6c757d"};">维修处理</h4>
+                                    <p style="color: var(--light-text);">${data.status === "completed" ? new Date(data.updateTime).toLocaleString() : data.status === "processing" ? "处理中" : "待处理"}</p>
+                                </div>
+                                
+                                <div style="position: relative;">
+                                    <div style="position: absolute; left: -30px; width: 20px; height: 20px; border-radius: 50%; background-color: ${data.status === "completed" ? "#28a745" : "#6c757d"}; display: flex; align-items: center; justify-content: center;">
+                                        ${data.status === "completed" ? '<i class="fas fa-check" style="color: white; font-size: 12px;"></i>' : '<i class="fas fa-hourglass-half" style="color: white; font-size: 12px;"></i>'}
+                                    </div>
+                                    <h4 style="color: ${data.status === "completed" ? "#28a745" : "#6c757d"};">完成验收</h4>
+                                    <p style="color: var(--light-text);">${data.status === "completed" ? new Date(data.updateTime).toLocaleString() : "待处理"}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+      }
+    });
+
+    function renderUserArea() {
+      const userArea = document.getElementById("userArea");
+      if (!userArea) return;
+
+      // 检查是否通过API登录（使用token）
+      const token = localStorage.getItem("token");
+      const userStr = localStorage.getItem("user");
+
+      if (token && userStr) {
+        try {
+          const currentUser = JSON.parse(userStr);
+          const avatarUrl =
+            currentUser.avatar ||
+            "images/Avatar/209578cb286ca29f11de996cd7c34102.jpg";
+          userArea.innerHTML = `
+              <div class="user-dropdown">
+                <button class="user-avatar-btn" id="avatarBtn">
+                  <img src="${avatarUrl}" alt="头像" class="avatar-img" onerror="this.src='images/Avatar/209578cb286ca29f11de996cd7c34102.jpg'">
+                  <span>${currentUser.name}</span>
+                  <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                  <a href="user-center.html" class="dropdown-item">
+                    <i class="fas fa-user-circle"></i> 用户中心
+                  </a>
+                  <div class="dropdown-divider"></div>
+                  <button class="dropdown-item" onclick="localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.reload();">
+                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                  </button>
+                </div>
+              </div>
+            `;
+        } catch (error) {
+          console.error("解析用户数据失败:", error);
+          userArea.innerHTML = `
+              <a href="auth.html" class="user-avatar-btn">
+                <img src="images/Avatar/209578cb286ca29f11de996cd7c34102.jpg" alt="头像" class="avatar-img">
+                <span>登录/注册</span>
+              </a>
+            `;
+        }
+      } else if (AuthManager.isLoggedIn()) {
+        // 检查是否通过本地存储登录
+        const currentUser = AuthManager.getCurrentUser();
+        const avatarUrl =
+          currentUser.avatar ||
+          "images/Avatar/209578cb286ca29f11de996cd7c34102.jpg";
+        userArea.innerHTML = `
+            <div class="user-dropdown">
+              <button class="user-avatar-btn" id="avatarBtn">
+                <img src="${avatarUrl}" alt="头像" class="avatar-img" onerror="this.src='images/Avatar/209578cb286ca29f11de996cd7c34102.jpg'">
+                <span>${currentUser.name}</span>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu" id="dropdownMenu">
+                <a href="user-center.html" class="dropdown-item">
+                  <i class="fas fa-user-circle"></i> 用户中心
+                </a>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" onclick="AuthManager.logout()">
+                  <i class="fas fa-sign-out-alt"></i> 退出登录
+                </button>
+              </div>
+            </div>
+          `;
+      } else {
+        userArea.innerHTML = `
+            <a href="auth.html" class="user-avatar-btn">
+              <img src="images/Avatar/209578cb286ca29f11de996cd7c34102.jpg" alt="头像" class="avatar-img">
+              <span>登录/注册</span>
+            </a>
+          `;
+      }
+    }
+
+    function setupDropdownToggle() {
+      const avatarBtn = document.getElementById("avatarBtn");
+      const dropdownMenu = document.getElementById("dropdownMenu");
+
+      if (avatarBtn && dropdownMenu) {
+        avatarBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          dropdownMenu.classList.toggle("show");
+        });
+      }
+    }
+
+    function setupOutsideClick() {
+      document.addEventListener("click", function (e) {
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (dropdownMenu && !e.target.closest(".user-dropdown")) {
+          dropdownMenu.classList.remove("show");
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

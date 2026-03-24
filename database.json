@@ -1,0 +1,42 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "????",
+      "phone": "13800138000",
+      "password": "123456",
+      "created_at": "2026-03-23T12:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "????2",
+      "phone": "18748243988",
+      "password": "123456",
+      "created_at": "2026-03-23T12:00:00Z"
+    }
+  ],
+  "repairs": [],
+  "admins": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123",
+      "name": "管理员"
+    }
+  ],
+  "notifications": [],
+  "news": [
+    {
+      "id": 1,
+      "title": "平台正式上线",
+      "content": "城市公共设施服务平台正式上线，欢迎使用！",
+      "publish_date": "2026-03-23"
+    },
+    {
+      "id": 2,
+      "title": "报修流程优化",
+      "content": "我们优化了报修提交流程，现在更加便捷。",
+      "publish_date": "2026-03-23"
+    }
+  ]
+}
